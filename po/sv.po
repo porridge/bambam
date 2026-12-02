@@ -27,14 +27,17 @@ msgstr ""
 "Project-Id-Version: bambam 1.4.2\n"
 "Report-Msgid-Bugs-To: marcin@owsiany.pl\n"
 "POT-Creation-Date: 2026-08-20 16:06+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-02 14:46+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/bambam/app-and-"
+"manpage/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #. TRANSLATORS: command string to toggle sound.
 #. Must not contain spaces, and should be be at least 4 characters long,
@@ -43,7 +46,7 @@ msgstr ""
 #. it is relatively easy to type by an adult without making mistakes.
 #: bambam.py:51
 msgid "sound"
-msgstr ""
+msgstr "ljud"
 
 #. TRANSLATORS: command string to toggle sticky mouse button.
 #. Must not contain spaces, and should be be at least 4 characters long,
@@ -52,7 +55,7 @@ msgstr ""
 #. it is relatively easy to type by an adult without making mistakes.
 #: bambam.py:57
 msgid "mouse"
-msgstr ""
+msgstr "mus"
 
 #. TRANSLATORS: command string to mute sounds.
 #. Must not contain spaces, and should be be at least 4 characters long,
@@ -61,7 +64,7 @@ msgstr ""
 #. it is relatively easy to type by an adult without making mistakes.
 #: bambam.py:63
 msgid "mute"
-msgstr ""
+msgstr "ljudlös"
 
 #. TRANSLATORS: command string to unmute sounds.
 #. Must not contain spaces, and should be be at least 4 characters long,
@@ -70,7 +73,7 @@ msgstr ""
 #. it is relatively easy to type by an adult without making mistakes.
 #: bambam.py:69
 msgid "unmute"
-msgstr ""
+msgstr "ljud på"
 
 #. TRANSLATORS: command string to quit the game.
 #. Must not contain spaces, and should be be at least 4 characters long,
@@ -79,12 +82,12 @@ msgstr ""
 #. it is relatively easy to type by an adult without making mistakes.
 #: bambam.py:75
 msgid "quit"
-msgstr ""
+msgstr "avsluta"
 
 #: bambam.py:91
 #, python-format
 msgid "Failed to load file \"%(file)s\": %(message)s"
-msgstr ""
+msgstr "Det gick inte att läsa in filen \"%(file)s\": %(message)s"
 
 #: bambam.py:143
 #, python-format
@@ -92,34 +95,36 @@ msgid ""
 "image has height of 0 after resizing to fit within %(width)dx%(height)d "
 "pixels"
 msgstr ""
+"bildens höjd är 0 efter storleksändring för att rymmas inom %(width)dx%"
+"(height)d bildpunkter"
 
 #. TRANSLATORS: "item" can refer to an image or sound file path
 #: bambam.py:174
 #, python-format
 msgid "Skipping blacklisted item %s"
-msgstr ""
+msgstr "Hoppar över svartlistad fil %s"
 
 #. TRANSLATORS: placeholder is for a space-separated list of supported command strings (more than one).
 #: bambam.py:328
 #, python-format
 msgid "Commands: %s"
-msgstr ""
+msgstr "Kommandon: %s"
 
 #: bambam.py:355
 msgid "Error: Wayland display detected."
-msgstr ""
+msgstr "Fel: Wayland-skärmserver upptäcktes."
 
 #: bambam.py:356
 msgid "Cannot lock the keyboard safely."
-msgstr ""
+msgstr "Det går inte att låsa tangentbordet på ett säkert sätt."
 
 #: bambam.py:358
 msgid "Press any key to quit."
-msgstr ""
+msgstr "Tryck på valfri tangent för att avsluta."
 
 #: bambam.py:373
 msgid "Please read the following important information!"
-msgstr ""
+msgstr "Läs följande viktiga information!"
 
 #. TRANSLATORS: the substituted word will be the translated command for quitting the game.
 #: bambam.py:409
@@ -127,6 +132,7 @@ msgstr ""
 msgid ""
 "To quit the game after it starts, directly type the word %s on the keyboard."
 msgstr ""
+"Skriv ordet %s på tangentbordet för att avsluta spelet när det har startat."
 
 #. TRANSLATORS: "this" means the word quit from the preceding message, in this context.
 #: bambam.py:413
@@ -134,17 +140,21 @@ msgid ""
 "This, and other available commands are mentioned in the upper left-hand "
 "corner of the window."
 msgstr ""
+"Det här kommandot och andra tillgängliga kommandon visas i fönstrets övre "
+"vänstra hörn."
 
 #. TRANSLATORS: "this" means the word quit from the preceding message, in this context.
 #: bambam.py:417
 msgid "This command is mentioned in the upper left-hand corner of the window."
-msgstr ""
+msgstr "Det här kommandot visas i fönstrets övre vänstra hörn."
 
 #: bambam.py:420
 msgid ""
 "The game tries to grab the keyboard and mouse pointer focus, to keep your "
 "child from causing damage to your files."
 msgstr ""
+"Spelet försöker fånga tangentbordet och muspekaren så att barnet inte kan "
+"skada dina filer."
 
 #: bambam.py:424
 msgid ""
@@ -153,12 +163,17 @@ msgid ""
 "accidentally quit the game, or swich to a different virtual terminal (for "
 "example using CTRL+ALT+Fx)."
 msgstr ""
+"Spelet körs nu i en separat inloggningssession, vilket ger ett visst extra "
+"skydd. Barnet kan ändå råka avsluta spelet eller växla till en annan "
+"virtuell terminal (till exempel med CTRL+ALT+Fx)."
 
 #: bambam.py:429
 msgid ""
 "Make sure other user sessions (if any) are locked with a password, if "
 "leaving your child unattended with the game."
 msgstr ""
+"Se till att eventuella andra användarsessioner är låsta med lösenord om "
+"barnet lämnas ensamt med spelet."
 
 #: bambam.py:433
 msgid ""
@@ -168,230 +183,237 @@ msgid ""
 "Examples include the Super (also known as Windows) key, function key "
 "combinations (CTRL+ALT+Fx) or hot corners when using the mouse."
 msgstr ""
+"I vissa miljöer kan barnet ändå lämna spelet eller växla till ett annat "
+"program med en särskild tangentkombination. Exakt hur det fungerar beror "
+"bland annat på den grafiska miljön och fönsterhanteraren. Exempel är Super-"
+"tangenten (även kallad Windows-tangenten), funktionstangentkombinationer "
+"(CTRL+ALT+Fx) och aktiva hörn som utlöses med musen."
 
 #: bambam.py:439
 msgid "We recommend to NOT LEAVE YOUR CHILD UNATTENDED with the game."
-msgstr ""
+msgstr "Vi rekommenderar att du INTE LÄMNAR BARNET ENSAMT med spelet."
 
 #: bambam.py:441
 msgid ""
 "Please consider using a dedicated BamBam session instead (look for a gear "
 "icon when logging in), which is safer."
 msgstr ""
+"Överväg i stället att använda en separat BamBam-session (klicka på "
+"kugghjulsikonen vid inloggningen). Det är säkrare."
 
 #: bambam.py:445
 msgid "Press any key or mouse button to start the game now."
-msgstr ""
+msgstr "Tryck på valfri tangent eller musknapp för att starta spelet."
 
 #: bambam.py:464
 #, python-format
 msgid "Using data directory %s"
-msgstr ""
+msgstr "Använder datakatalogen %s"
 
 #. TRANSLATORS: An extension directory is a directory which contains extensions.
 #: bambam.py:470
 #, python-format
 msgid "Using extension directory %s"
-msgstr ""
+msgstr "Använder tilläggskatalogen %s"
 
 #: bambam.py:486
 msgid "Error: pygame fonts not available. Exiting."
-msgstr ""
+msgstr "Fel: pygame-teckensnitt är inte tillgängliga. Avslutar."
 
 #: bambam.py:490
 msgid "Warning: Sound support not available."
-msgstr ""
+msgstr "Varning: Ljudstöd är inte tillgängligt."
 
 #: bambam.py:499
 msgid "All sounds failed to load."
-msgstr ""
+msgstr "Det gick inte att läsa in några ljud."
 
 #: bambam.py:508
 msgid "All images failed to load."
-msgstr ""
+msgstr "Det gick inte att läsa in några bilder."
 
 #: bambam.py:519
 msgid "All extension sounds failed to load."
-msgstr ""
+msgstr "Det gick inte att läsa in några tilläggsljud."
 
 #: bambam.py:522
 #, python-format
 msgid "Using extension \"%s\"."
-msgstr ""
+msgstr "Använder tillägget \"%s\"."
 
 #: bambam.py:557 bambam.en.desktop:3 bambam-session.en.desktop:3
 msgid "Keyboard mashing and doodling game for babies and toddlers."
-msgstr ""
+msgstr "Tangentbordskladd och teckningsspel för små barn."
 
 #: bambam.py:559
 msgid "Warning: PyYAML not available, extension support disabled."
-msgstr ""
+msgstr "Varning: PyYAML är inte tillgängligt. Stöd för tillägg inaktiveras."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:561 bambam.6:32
 msgid "Use the specified extension."
-msgstr ""
+msgstr "Använd det angivna tillägget."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:563 bambam.6:11
 msgid "Show UPPER-CASE letters."
-msgstr ""
+msgstr "Visa VERSALER."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:565 bambam.6:26
 msgid "List of sound filename patterns to never play."
-msgstr ""
+msgstr "Mönster för ljudfilnamn som aldrig ska spelas upp."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:567 bambam.6:29
 msgid "List of image filename patterns to never show."
-msgstr ""
+msgstr "Mönster för bildfilnamn som aldrig ska visas."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:569 bambam.6:14
 msgid "Produce same sounds on same key presses."
-msgstr ""
+msgstr "Spela upp samma ljud vid samma tangenttryckningar."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:571 bambam.6:17
 msgid "Use a dark background instead of a light one."
-msgstr ""
+msgstr "Använd mörk bakgrund i stället för ljus."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:573 bambam.6:20
 msgid "Start muted."
-msgstr ""
+msgstr "Starta utan ljud."
 
 #. #-#-#-#-#  bambam-man.pot (PACKAGE VERSION)  #-#-#-#-#
 #. type: Plain text
 #: bambam.py:575 bambam.6:23
 msgid "Start with sticky mouse buttons enabled."
-msgstr ""
+msgstr "Starta med växlande musknappar aktiverade."
 
 #: bambam.py:577
 msgid "Do not prevent running under Wayland."
-msgstr ""
+msgstr "Förhindra inte körning under Wayland."
 
 #: bambam.py:581
 msgid "Print detailed messages about game internals."
-msgstr ""
+msgstr "Skriv ut detaljerade meddelanden om spelets interna funktioner."
 
 #. TRANSLATORS: Main game window name.
 #: bambam.py:590
 msgid "Bam Bam"
-msgstr ""
+msgstr "Bam Bam"
 
 #. type: TH
 #: bambam.6:1
 #, no-wrap
 msgid "bambam"
-msgstr ""
+msgstr "bambam"
 
 #. type: TH
 #: bambam.6:1
 #, no-wrap
 msgid "24 August 2024"
-msgstr ""
+msgstr "24 augusti 2024"
 
 #. type: TH
 #: bambam.6:1
 #, no-wrap
 msgid "version 1.4.0"
-msgstr ""
+msgstr "version 1.4.0"
 
 #. type: SH
 #: bambam.6:2
 #, no-wrap
 msgid "NAME"
-msgstr ""
+msgstr "NAMN"
 
 #. type: Plain text
 #: bambam.6:4
 msgid "bambam - a keyboard mashing and doodling game for babies and toddlers"
-msgstr ""
+msgstr "bambam – ett tangentbordskladd- och teckningsspel för små barn"
 
 #. type: SH
 #: bambam.6:4
 #, no-wrap
 msgid "SYNOPSIS"
-msgstr ""
+msgstr "SYNOPSIS"
 
 #. type: Plain text
 #: bambam.6:7
 msgid "B<bambam> [I<OPTIONS>]"
-msgstr ""
+msgstr "B<bambam> [I<FLAGGOR>]"
 
 #. type: SH
 #: bambam.6:7
 #, no-wrap
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "BESKRIVNING"
 
 #. type: TP
 #: bambam.6:8
 #, no-wrap
 msgid "B<-u>, B<--uppercase>"
-msgstr ""
+msgstr "B<-u>, B<--uppercase>"
 
 #. type: TP
 #: bambam.6:11
 #, no-wrap
 msgid "B<-d>, B<--deterministic-sounds>"
-msgstr ""
+msgstr "B<-d>, B<--deterministic-sounds>"
 
 #. type: TP
 #: bambam.6:14
 #, no-wrap
 msgid "B<-D>, B<--dark>"
-msgstr ""
+msgstr "B<-D>, B<--dark>"
 
 #. type: TP
 #: bambam.6:17
 #, no-wrap
 msgid "B<-m>, B<--mute>"
-msgstr ""
+msgstr "B<-m>, B<--mute>"
 
 #. type: TP
 #: bambam.6:20
 #, no-wrap
 msgid "B<--sticky-mouse>"
-msgstr ""
+msgstr "B<--sticky-mouse>"
 
 #. type: TP
 #: bambam.6:23
 #, no-wrap
 msgid "B<--sound_blacklist>=I<GLOB>"
-msgstr ""
+msgstr "B<--sound_blacklist>=I<GLOB>"
 
 #. type: TP
 #: bambam.6:26
 #, no-wrap
 msgid "B<--image_blacklist>=I<GLOB>"
-msgstr ""
+msgstr "B<--image_blacklist>=I<GLOB>"
 
 #. type: TP
 #: bambam.6:29
 #, no-wrap
 msgid "B<--extension>=I<EXTENSION>"
-msgstr ""
+msgstr "B<--extension>=I<TILLÄGG>"
 
 #. type: TP
 #: bambam.6:32
 #, no-wrap
 msgid "B<--wayland-ok>"
-msgstr ""
+msgstr "B<--wayland-ok>"
 
 #. type: Plain text
 #: bambam.6:35
 msgid "Do not prevent running under Wayland. See the B<NOTES> section."
-msgstr ""
+msgstr "Förhindra inte körning under Wayland. Se avsnittet B<ANMÄRKNINGAR>."
 
 #. type: Plain text
 #: bambam.6:42
@@ -402,12 +424,17 @@ msgid ""
 "mouse button is pressed draws in randomly changing colours.  The screen is "
 "cleared at random."
 msgstr ""
+"bambam är ett tangentbords- och musspel för små barn, skrivet i Python. När "
+"man trycker på bokstavstangenter visas bokstäverna på slumpmässiga platser "
+"och i slumpmässiga färger. När man trycker på en annan tangent ritas små "
+"bilder på slumpmässiga platser. Om man drar musen medan musknappen hålls ned "
+"ritas linjer i skiftande färger. Skärmen rensas med jämna mellanrum."
 
 #. type: SH
 #: bambam.6:42
 #, no-wrap
 msgid "NOTES"
-msgstr ""
+msgstr "ANMÄRKNINGAR"
 
 #. type: Plain text
 #: bambam.6:45
@@ -415,19 +442,22 @@ msgid ""
 "B<To quit, directly type the command mentioned in the upper left-hand corner "
 "of the window. In the English locales, this is the word: quit.>"
 msgstr ""
+"B<Skriv kommandot som visas i fönstrets övre vänstra hörn för att avsluta. "
+"På engelska är kommandot: quit.>"
 
 #. type: Plain text
 #: bambam.6:47
 msgid ""
 "B<Be aware> that there are ways to switch to another application from bambam:"
 msgstr ""
+"B<Tänk på> att det finns sätt att växla till ett annat program från bambam:"
 
 #. type: IP
 #: bambam.6:47 bambam.6:57 bambam.6:61 bambam.6:67 bambam.6:70 bambam.6:83
 #: bambam.6:85 bambam.6:95 bambam.6:97
 #, no-wrap
 msgid "\\(bu"
-msgstr ""
+msgstr "\\(bu"
 
 #. type: Plain text
 #: bambam.6:57
@@ -440,6 +470,12 @@ msgid ""
 "this is the case, bambam will display a warning and refuse to work.  You can "
 "disable this workaround, with the B<--wayland-ok> option."
 msgstr ""
+"Under Wayland kan bambam för närvarande inte fånga alla tangenttryckningar. "
+"Om du använder GNOME Shell innebär det att Windows-tangenten (även kallad "
+"Super) öppnar aktivitetsöversikten. Kontrollera hur din miljö fungerar. "
+"Sedan version 1.1.2 försöker bambam upptäcka om det körs under Wayland. I så "
+"fall visas en varning och spelet vägrar att starta. Du kan inaktivera den "
+"här säkerhetsåtgärden med flaggan B<--wayland-ok>."
 
 #. type: Plain text
 #: bambam.6:61
@@ -447,6 +483,8 @@ msgid ""
 "bambam does not block virtual terminal switching (e.g.  CTRL+ALT+F1). See "
 "the example 50-dont-vt-switch.conf file if you would like to block that."
 msgstr ""
+"bambam blockerar inte växling mellan virtuella terminaler (t.ex. CTRL+ALT+F1)"
+". Se exempelfilen 50-dont-vt-switch.conf om du vill blockera det."
 
 #. type: Plain text
 #: bambam.6:63
@@ -454,6 +492,7 @@ msgid ""
 "there may be other yet unknown ways in other environments and window "
 "managers."
 msgstr ""
+"Det kan finnas andra, ännu okända sätt i andra miljöer och fönsterhanterare."
 
 #. type: Plain text
 #: bambam.6:67
@@ -461,6 +500,8 @@ msgid ""
 "For the above reasons, starting with version 1.2.0, B<it is possible and "
 "recommended to run bambam in a dedicated login session.>"
 msgstr ""
+"Av ovanstående skäl är det sedan version 1.2.0 B<möjligt och rekommenderat "
+"att köra bambam i en separat inloggningssession>"
 
 #. type: Plain text
 #: bambam.6:70
@@ -468,12 +509,16 @@ msgid ""
 "One way to do this is to select BamBam session type from your display "
 "manager settings when logging in (look for a gear icon)."
 msgstr ""
+"Ett sätt är att välja sessionstypen BamBam i inloggningshanterarens "
+"inställningar när du loggar in (klicka på kugghjulsikonen)."
 
 #. type: Plain text
 #: bambam.6:73
 msgid ""
 "Another way is use command such as B<exec startx bambam> from a text console."
 msgstr ""
+"Ett annat sätt är att köra ett kommando som B<exec startx bambam> i en "
+"textkonsol."
 
 #. type: Plain text
 #: bambam.6:77
@@ -482,6 +527,9 @@ msgid ""
 "and B<unmute> commands are also supported for now, they will be removed in a "
 "future version."
 msgstr ""
+"Skriv B<ljud> i spelet för att slå av och på ljudet. De äldre kommandona "
+"B<ljudlös> och B<ljud på> stöds än så länge, men tas bort i en framtida "
+"version."
 
 #. type: Plain text
 #: bambam.6:80
@@ -489,6 +537,8 @@ msgid ""
 "To toggle sticky mouse buttons, type B<mouse> in the game.  In this mode, "
 "the mouse button only needs to be pressed once to start or stop drawing."
 msgstr ""
+"Skriv B<mus> i spelet för att växla läge för musknappen. I det läget behöver "
+"du bara trycka en gång på musknappen för att börja eller sluta rita."
 
 #. type: Plain text
 #: bambam.6:83
@@ -496,11 +546,13 @@ msgid ""
 "bambam loads images (GIF, JPEG, PNG and TIFF files) and sounds (WAV and OGG "
 "files) from the following directories:"
 msgstr ""
+"bambam läser in bilder (GIF-, JPEG-, PNG- och TIFF-filer) och ljud (WAV- och "
+"OGG-filer) från följande kataloger:"
 
 #. type: Plain text
 #: bambam.6:85
 msgid "the B<data> directory distributed with the game,"
-msgstr ""
+msgstr "katalogen B<data> som följer med spelet,"
 
 #. type: Plain text
 #: bambam.6:87
@@ -508,6 +560,8 @@ msgid ""
 "the B<data> directory in bambam's B<$XDG_DATA_HOME> subdirectory (typically "
 "~/.local/share/bambam/data)"
 msgstr ""
+"katalogen B<data> i bambams underkatalog till B<$XDG_DATA_HOME> (vanligen ~/"
+".local/share/bambam/data)"
 
 #. type: Plain text
 #: bambam.6:91
@@ -516,6 +570,9 @@ msgid ""
 "and descend directories. This makes is easy to have bambam use files located "
 "elsewhere."
 msgstr ""
+"När bambam söker efter filer i kataloger B<följer> programmet symboliska "
+"länkar och söker även i underkataloger. Därför kan bambam enkelt använda "
+"filer som finns på andra platser."
 
 #. type: Plain text
 #: bambam.6:95
@@ -524,11 +581,13 @@ msgid ""
 "are a way of changing the program behaviour.  Bambam loads extensions from "
 "the following directories:"
 msgstr ""
+"Sedan version 1.3.0 har bambam experimentellt stöd för tillägg som ändrar "
+"programmets beteende. Bambam läser in tillägg från följande kataloger:"
 
 #. type: Plain text
 #: bambam.6:97
 msgid "the B<extensions> directory distributed with the game,"
-msgstr ""
+msgstr "katalogen B<extensions> som följer med spelet,"
 
 #. type: Plain text
 #: bambam.6:99
@@ -536,6 +595,8 @@ msgid ""
 "the B<extensions> directory in bambam's B<$XDG_DATA_HOME> subdirectory "
 "(typically ~/.local/share/bambam/extensions)"
 msgstr ""
+"katalogen B<extensions> i bambams underkatalog till B<$XDG_DATA_HOME> "
+"(vanligen ~/.local/share/bambam/extensions)"
 
 #. type: Plain text
 #: bambam.6:101
@@ -543,12 +604,13 @@ msgid ""
 "See the EXTENSIONS.md file for documentation on creating and modifying "
 "extensions."
 msgstr ""
+"Se filen EXTENSIONS.md för dokumentation om hur du skapar och ändrar tillägg."
 
 #. type: SH
 #: bambam.6:101
 #, no-wrap
 msgid "AUTHOR"
-msgstr ""
+msgstr "UPPHOVSPERSONER"
 
 #. type: Plain text
 #: bambam.6:104
@@ -556,12 +618,14 @@ msgid ""
 "Spike Burch E<lt>spikeb@gmail.comE<gt> Marcin Owsiany "
 "E<lt>marcin@owsiany.plE<gt>"
 msgstr ""
+"Spike Burch E<lt>spikeb@gmail.comE<gt> Marcin Owsiany E<lt>"
+"marcin@owsiany.plE<gt>"
 
 #: bambam.en.desktop:2 bambam-session.en.desktop:2
 msgid "BamBam"
-msgstr ""
+msgstr "BamBam"
 
 #. TRANSLATORS: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon! Do NOT translate or remove the application name from the list! It is used for search.
 #: bambam.en.desktop:10
 msgid "bambam;baby;child;toddler;game;keyboard mashing;mouse;doodling;"
-msgstr ""
+msgstr "bambam;baby;barn;småbarn;spel;tangentbordskladd;mus;teckning;"
