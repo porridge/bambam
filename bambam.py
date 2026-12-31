@@ -20,6 +20,8 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import argparse
+import ctypes
+import ctypes.util
 import fnmatch
 import gettext
 import logging
@@ -790,11 +792,226 @@ class LegacyImageMapper:
             return "random", None
 
 
+class _XkbState(ctypes.Structure):
+    """The X11 XkbStateRec structure, as defined in XKBstr.h."""
+    _fields_ = [
+        ('group', ctypes.c_ubyte),
+        ('locked_group', ctypes.c_ubyte),
+        ('base_group', ctypes.c_ushort),
+        ('latched_group', ctypes.c_ushort),
+        ('mods', ctypes.c_ubyte),
+        ('base_mods', ctypes.c_ubyte),
+        ('latched_mods', ctypes.c_ubyte),
+        ('locked_mods', ctypes.c_ubyte),
+        ('compat_state', ctypes.c_ubyte),
+        ('grab_mods', ctypes.c_ubyte),
+        ('compat_grab_mods', ctypes.c_ubyte),
+        ('lookup_mods', ctypes.c_ubyte),
+        ('compat_lookup_mods', ctypes.c_ubyte),
+        ('ptr_buttons', ctypes.c_ushort),
+    ]
+
+
+class _XModifierKeymap(ctypes.Structure):
+    """The X11 XModifierKeymap structure."""
+    _fields_ = [
+        ('max_keypermod', ctypes.c_int),
+        ('modifiermap', ctypes.POINTER(ctypes.c_ubyte)),
+    ]
+
+
+class _X11LockKeyBackend:
+    """Reads and restores CapsLock and NumLock states on X11 using XKB."""
+    _USE_CORE_KBD = 0x0100
+    _LOCK_MASK = 1 << 1  # LockMask, the modifier toggled by CapsLock.
+    _NUM_LOCK_KEYSYM = 0xff7f
+
+    @classmethod
+    def load(cls):
+        for library_name in ('libX11.so.6', ctypes.util.find_library('X11')):
+            if not library_name:
+                continue
+            try:
+                xlib = ctypes.CDLL(library_name)
+            except OSError as e:
+                logging.debug('Could not load %s: %s', library_name, e)
+                continue
+            cls._configure(xlib)
+            return cls(xlib)
+        return None
+
+    @staticmethod
+    def _configure(xlib):
+        xlib.XOpenDisplay.argtypes = [ctypes.c_char_p]
+        xlib.XOpenDisplay.restype = ctypes.c_void_p
+        xlib.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        xlib.XCloseDisplay.restype = ctypes.c_int
+        xlib.XkbGetState.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.POINTER(_XkbState)]
+        xlib.XkbGetState.restype = ctypes.c_int
+        xlib.XGetModifierMapping.argtypes = [ctypes.c_void_p]
+        xlib.XGetModifierMapping.restype = ctypes.POINTER(_XModifierKeymap)
+        xlib.XkbKeycodeToKeysym.argtypes = [ctypes.c_void_p, ctypes.c_ubyte, ctypes.c_int, ctypes.c_int]
+        xlib.XkbKeycodeToKeysym.restype = ctypes.c_ulong
+        xlib.XFree.argtypes = [ctypes.c_void_p]
+        xlib.XFree.restype = ctypes.c_int
+        xlib.XkbLockModifiers.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint, ctypes.c_uint]
+        xlib.XkbLockModifiers.restype = ctypes.c_int
+
+    def __init__(self, xlib):
+        self._xlib = xlib
+
+    def _open_display(self):
+        display = self._xlib.XOpenDisplay(None)
+        if not display:
+            raise OSError('could not open X display')
+        return display
+
+    def _modifier_masks(self, display):
+        """Returns masks of the modifiers toggled by CapsLock and NumLock."""
+        caps_lock_mask = self._LOCK_MASK
+        num_lock_mask = 0
+        keymap = self._xlib.XGetModifierMapping(display)
+        if not keymap:
+            return caps_lock_mask, num_lock_mask
+        try:
+            keypermod = keymap.contents.max_keypermod
+            if keypermod <= 0:
+                return caps_lock_mask, num_lock_mask
+            for index in range(8 * keypermod):
+                keycode = keymap.contents.modifiermap[index]
+                if keycode and self._xlib.XkbKeycodeToKeysym(display, keycode, 0, 0) == self._NUM_LOCK_KEYSYM:
+                    num_lock_mask |= 1 << (index // keypermod)
+        finally:
+            self._xlib.XFree(keymap)
+        return caps_lock_mask, num_lock_mask
+
+    def get_state(self):
+        display = self._open_display()
+        try:
+            state = _XkbState()
+            if self._xlib.XkbGetState(display, self._USE_CORE_KBD, ctypes.byref(state)) != 0:
+                raise OSError('XkbGetState failed')
+            caps_lock_mask, num_lock_mask = self._modifier_masks(display)
+            return bool(state.locked_mods & caps_lock_mask), bool(state.locked_mods & num_lock_mask)
+        finally:
+            self._xlib.XCloseDisplay(display)
+
+    def set_state(self, state):
+        caps_lock, num_lock = state
+        display = self._open_display()
+        try:
+            caps_lock_mask, num_lock_mask = self._modifier_masks(display)
+            affecting = caps_lock_mask | num_lock_mask
+            values = (caps_lock_mask if caps_lock else 0) | (num_lock_mask if num_lock else 0)
+            if not self._xlib.XkbLockModifiers(display, self._USE_CORE_KBD, affecting, values):
+                raise OSError('XkbLockModifiers failed')
+        finally:
+            self._xlib.XCloseDisplay(display)
+
+
+class _WindowsLockKeyBackend:
+    """Reads and restores CapsLock and NumLock states using Win32 user32 calls."""
+    _VK_CAPITAL = 0x14
+    _VK_NUMLOCK = 0x90
+    _SCANCODE_CAPSLOCK = 0x3a
+    _SCANCODE_NUMLOCK = 0x45
+    _KEYEVENTF_EXTENDEDKEY = 0x0001
+    _KEYEVENTF_KEYUP = 0x0002
+
+    @classmethod
+    def load(cls):
+        try:
+            user32 = ctypes.WinDLL('user32')
+        except (AttributeError, OSError) as e:
+            logging.debug('Could not load user32: %s', e)
+            return None
+        user32.GetKeyState.argtypes = [ctypes.c_int]
+        user32.GetKeyState.restype = ctypes.c_short
+        user32.keybd_event.argtypes = [ctypes.c_ubyte, ctypes.c_ubyte, ctypes.c_uint, ctypes.c_size_t]
+        user32.keybd_event.restype = None
+        return cls(user32)
+
+    def __init__(self, user32):
+        self._user32 = user32
+
+    def _key_state(self, virtual_key):
+        return bool(self._user32.GetKeyState(virtual_key) & 1)
+
+    def get_state(self):
+        return self._key_state(self._VK_CAPITAL), self._key_state(self._VK_NUMLOCK)
+
+    def set_state(self, state):
+        # Lock keys are toggled with synthetic keypresses, but only where needed.
+        keys = (
+            (self._VK_CAPITAL, self._SCANCODE_CAPSLOCK, 0, state[0]),
+            (self._VK_NUMLOCK, self._SCANCODE_NUMLOCK, self._KEYEVENTF_EXTENDEDKEY, state[1]),
+        )
+        for virtual_key, scancode, flags, wanted in keys:
+            if self._key_state(virtual_key) != wanted:
+                self._user32.keybd_event(virtual_key, scancode, flags, 0)
+                self._user32.keybd_event(virtual_key, scancode, flags | self._KEYEVENTF_KEYUP, 0)
+
+
+def _detect_lock_key_backend():
+    """Returns a backend able to restore lock key states, or None if unsupported."""
+    try:
+        if sys.platform == 'win32':
+            return _WindowsLockKeyBackend.load()
+        if sys.platform.startswith('linux') and _x11_lock_keys_apply():
+            return _X11LockKeyBackend.load()
+    except Exception as e:
+        logging.warning('Could not set up CapsLock/NumLock restoration: %s', e)
+    return None
+
+
+def _x11_lock_keys_apply():
+    """Returns whether SDL is expected to use X11, where the XKB lock modifiers apply."""
+    if not os.getenv('DISPLAY'):
+        return False
+    if os.getenv('SDL_VIDEODRIVER') == 'x11':
+        return True
+    # Under (native) Wayland the X11 modifier state is not the one in use.
+    return not os.getenv('WAYLAND_DISPLAY') and os.getenv('XDG_SESSION_TYPE') != 'wayland'
+
+
+class LockKeyRestorer:
+    """Restores the CapsLock and NumLock states from before the game started.
+
+    The restoration also happens when the with block is left through sys.exit()
+    or an exception. Platforms without a supported backend are left alone.
+    """
+
+    def __init__(self, backend=None):
+        self._backend = backend if backend is not None else _detect_lock_key_backend()
+        self._initial_state = None
+
+    def __enter__(self):
+        if self._backend is not None:
+            try:
+                self._initial_state = self._backend.get_state()
+            except Exception as e:
+                logging.warning('Could not read CapsLock/NumLock state, it will not be restored: %s', e)
+                self._backend = None
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        backend = self._backend
+        self._backend = None
+        if backend is None or self._initial_state is None:
+            return False
+        try:
+            backend.set_state(self._initial_state)
+        except Exception as e:
+            logging.warning('Could not restore CapsLock/NumLock state: %s', e)
+        return False
+
+
 def main():
     gettext.install('bambam')
     try:
-        bambam = Bambam()
-        bambam.run()
+        with LockKeyRestorer():
+            bambam = Bambam()
+            bambam.run()
     except BambamException as e:
         print(e, file=sys.stderr)
         sys.exit(1)
