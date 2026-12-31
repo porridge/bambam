@@ -58,6 +58,12 @@ mkdir -p ~/.local/share/applications
 cp bambam.desktop ~/.local/share/applications/
 ```
 
+To also make BamBam's application metadata available to software centers, install the AppStream metainfo file for the current user:
+```
+mkdir -p ~/.local/share/metainfo
+cp io.github.porridge.bambam.metainfo.xml ~/.local/share/metainfo/
+```
+
 ## Usage
 
 Once installed, there are two ways to run the game:

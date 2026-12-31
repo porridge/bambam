@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.porridge.bambam</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>BamBam</name>
+  <summary>Keyboard mashing and doodling game for babies and toddlers</summary>
+
+  <developer id="io.github.porridge">
+    <name>BamBam contributors</name>
+  </developer>
+
+  <description>
+    <p>BamBam is a simple baby keyboard (and gamepad) masher application that locks the keyboard and mouse and instead displays bright colors, pictures, and sounds.</p>
+    <ul>
+      <li>Letter keys show letters in random positions and colors</li>
+      <li>Other keys draw little pictures, while dragging the mouse doodles</li>
+      <li>An optional extension plays recordings that pronounce letters and digits</li>
+      <li>A dedicated login session logs the user out when the game exits</li>
+    </ul>
+    <p>For safety, running BamBam in its dedicated login session is recommended, especially when leaving a child unattended.</p>
+  </description>
+
+  <launchable type="desktop-id">bambam.desktop</launchable>
+  <icon type="stock">bambam</icon>
+  <provides>
+    <binary>bambam</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/porridge/bambam</url>
+  <url type="bugtracker">https://github.com/porridge/bambam/issues</url>
+  <url type="vcs-browser">https://github.com/porridge/bambam</url>
+  <url type="translate">https://hosted.weblate.org/engage/bambam/</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Colorful letters, animal pictures and mouse doodles</caption>
+      <image>https://raw.githubusercontent.com/porridge/bambam/master/docs/bambam.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="1.4.2" date="2026-08-20"/>
+  </releases>
+
+  <categories>
+    <category>Game</category>
+    <category>KidsGame</category>
+  </categories>
+
+  <keywords>
+    <keyword>bambam</keyword>
+    <keyword>baby</keyword>
+    <keyword>child</keyword>
+    <keyword>toddler</keyword>
+    <keyword>game</keyword>
+    <keyword>keyboard mashing</keyword>
+    <keyword>mouse</keyword>
+    <keyword>doodling</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1"/>
+</component>
